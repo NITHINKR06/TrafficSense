@@ -4,6 +4,16 @@ Record only mobile implementation updates, device verification evidence, blocker
 
 Cross-app changes also belong in [shared progress](../../../packages/shared/docs/progress.md).
 
+## Mobile v0.1.0 Release Verification — verified, 6 Dec 2026
+
+- **Scope:** Mobile-only release preparation (`apps/mobile`, `@trafficsense/mobile` v0.1.0); web application is already live and excluded from this release scope.
+- **Verification:**
+  - `just mobile-typecheck` (`pnpm --filter @trafficsense/mobile typecheck`): Passed with **0 errors**.
+  - `docker compose run --rm app pnpm lint:mobile` (`eslint .`): Passed with **0 errors**.
+  - `just test`: Passed **240/240** tests across 11 suites (0 failures, including `mobile-api.test.mjs`, `mobile-logic.test.mjs`, and `mobile-map-journeys.test.mjs`).
+  - **Device LAN Smoke Test (`just mobile-lan`):** Confirmed working on physical device via Expo Go by the user.
+- **Release & Secret Hygiene:** Confirmed `.env` and `.env.local` remain untracked via `.gitignore`; mobile uses only public `EXPO_PUBLIC_*` variables (`EXPO_PUBLIC_API_BASE_URL`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_APP_ENV`) with no private server secrets bundled.
+
 ## Mobile Map, Planner Rerouting, Photo Evidence & Cleared-Dot Flow — verified, 26 Nov 2026
 
 - **Implementation:**
